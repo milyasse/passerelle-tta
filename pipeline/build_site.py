@@ -22,12 +22,6 @@ for i in IL:
     ranks[k] = sc.rank(ascending=False, method="min").astype(int)
 axrank = {a: df[f"axis_{a}"].rank(ascending=False, method="min").astype(int) for a in AX}
 
-# Tizi (TTA) : historique 2014 → 2024 quand il existe
-hist = {}
-if os.path.exists("raw/tizi_tta.json"):
-    for c in json.load(open("raw/tizi_tta.json"))["communes"]:
-        k = str(c["code"]); hist[f"MA-0{k[0]}-{k[1:4]}-{k[4:]}"] = c.get("history")
-
 light, details = [], {}
 for iso, r in df.iterrows():
     prov, reg = r["province"], r["region"]
@@ -50,8 +44,7 @@ for iso, r in df.iterrows():
             {"label_fr": "Distance moyenne à la route goudronnée", "value": r1(r["dist_paved_road_km"]), "unit": "km", "status": "mesuré"},
             {"label_fr": "Vitesse habituelle de l'Internet mobile", "value": r1(r.get("mobile_dl_mbps")), "unit": "Mbit/s",
              "status": "peu de mesures" if (r.get("mobile_tests") or 0) < 30 else "mesuré"},
-            {"label_fr": "Services publics pour 10 000 habitants", "value": r1(r["public_services_per_10k"]), "unit": "", "status": "mesuré"}],
-         "history": hist.get(iso)}
+            {"label_fr": "Services publics pour 10 000 habitants", "value": r1(r["public_services_per_10k"]), "unit": "", "status": "mesuré"}]}
     details.setdefault(prov, {})[iso] = d
 json.dump({"communes": light, "generated_at": NOW}, open(f"{OUT}/communes.json", "w"), ensure_ascii=False, separators=(",", ":"))
 for prov_code, d in details.items():
@@ -106,7 +99,7 @@ json.dump({"types": types, "generated_at": NOW}, open(f"{OUT}/types.json", "w"),
 # validation : score des provinces vs usage d'Internet mesuré (indépendant du score)
 pts = [{"code": e["code"], "name": e["name"], "ivnc": e["ivnc"], "internet": e["internet"]["T"], "pop": e["pop"]} for e in levels["provinces"] if "internet" in e]
 rho = spearmanr([p["ivnc"] for p in pts], [p["internet"] for p in pts])[0]
-vr = {"provinces": pts, "spearman_internet_province": r1(rho, 2), "n": len(pts), "spearman_tizi_tta": 0.86, "generated_at": NOW}
+vr = {"provinces": pts, "spearman_internet_province": r1(rho, 2), "n": len(pts), "generated_at": NOW}
 json.dump(vr, open(f"{OUT}/validation.json", "w"), ensure_ascii=False, separators=(",", ":"))
 
 for f in ["communes", "provinces", "regions", "province_lines", "region_lines"]:

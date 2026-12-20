@@ -6,6 +6,9 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+concurrency:
+  group: sim
+  cancel-in-progress: true
 jobs:
   sim:
     runs-on: ubuntu-latest

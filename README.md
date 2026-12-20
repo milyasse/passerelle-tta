@@ -6,7 +6,7 @@ Atlas interactif de la fracture numérique au Maroc, du niveau régional au nive
 - **Carte** à trois échelles (régions, provinces, communes), avec le score global ou l'un des 4 axes.
 - **Fiches** de chaque territoire : score, détail des indicateurs, rang, comparaison.
 - **Types de communes** (4 profils) et **blocs** de communes fragiles voisines.
-- **Simulateur** de centres de proximité (Tanger-Tétouan-Al Hoceïma pour l'instant).
+- **Simulateur** de centres de proximité pour tout le Maroc, une région, une province ou une commune.
 
 Site 100 % statique : `index.html` + `data/`. Aucune compilation.
 
@@ -23,7 +23,6 @@ La branche [`data-pipeline`](https://github.com/milyasse/passerelle-tta/tree/dat
 | Score, types, blocs | `pipeline/build_score.py` | — |
 | Fichiers du site | `pipeline/build_site.py` | — |
 
-Méthode inspirée du projet Tizi (https://digitalscore.lsi2.workers.dev/methode).
 
 ## Lancer en local
 

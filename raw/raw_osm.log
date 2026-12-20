@@ -1,5 +1,31 @@
 total 239600
-drwxr-xr-x 2 runner runner      4096 Dec 20 18:39 .
-drwxr-xr-x 8 runner runner      4096 Dec 20 18:39 ..
--rw-r--r-- 1 runner runner 245341284 Dec 20 18:40 morocco.osm.pbf
-Error parsing command line: option '--attributes' cannot be specified more than once
+drwxr-xr-x 2 runner runner      4096 Dec 20 18:41 .
+drwxr-xr-x 8 runner runner      4096 Dec 20 18:41 ..
+-rw-r--r-- 1 runner runner 245341284 Dec 20 18:41 morocco.osm.pbf
+niveaux [('2', 6), ('4', 15), ('5', 75), ('6', 456), ('7', 688), ('8', 1517), ('9', 21), ('10', 100), ('11', 15)]
+npm warn deprecated geographiclib@1.48.0: This package has been split into geographic-geodesic + geographiclib-dms; use one or both of these instead of geographiclib.  WARNING: there's a potential buffer overrun on this package.  SWITCH TO THE NEW PACKAGES NOW.
+[o] Wrote ../raw/osm/admin_10.geojson
+[o] Wrote ../raw/osm/admin_11.geojson
+[o] Wrote ../raw/osm/admin_2.geojson
+[simplify] Repaired 2 intersections
+[o] Wrote ../raw/osm/admin_4.geojson
+[o] Wrote ../raw/osm/admin_5.geojson
+[simplify] Repaired 1 intersection
+[o] Wrote ../raw/osm/admin_6.geojson
+[o] Wrote ../raw/osm/admin_7.geojson
+[simplify] Repaired 2 intersections; 2 intersections could not be repaired
+[o] Wrote ../raw/osm/admin_8.geojson
+[simplify] Repaired 1 intersection
+[o] Wrote ../raw/osm/admin_9.geojson
+total 3356
+drwxr-xr-x 2 runner runner    4096 Dec 20 18:42 .
+drwxr-xr-x 4 runner runner    4096 Dec 20 18:41 ..
+-rw-r--r-- 1 runner runner   63130 Dec 20 18:41 admin_10.geojson
+-rw-r--r-- 1 runner runner    6945 Dec 20 18:41 admin_11.geojson
+-rw-r--r-- 1 runner runner   44422 Dec 20 18:42 admin_2.geojson
+-rw-r--r-- 1 runner runner  234040 Dec 20 18:42 admin_4.geojson
+-rw-r--r-- 1 runner runner  346212 Dec 20 18:42 admin_5.geojson
+-rw-r--r-- 1 runner runner  626455 Dec 20 18:42 admin_6.geojson
+-rw-r--r-- 1 runner runner  744802 Dec 20 18:42 admin_7.geojson
+-rw-r--r-- 1 runner runner 1332020 Dec 20 18:42 admin_8.geojson
+-rw-r--r-- 1 runner runner   15437 Dec 20 18:42 admin_9.geojson

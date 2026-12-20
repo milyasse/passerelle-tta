@@ -1,0 +1,43 @@
+name: simulateur-national
+on:
+  push:
+    branches: [data-pipeline]
+    paths: [pipeline/sim_inputs.py, pipeline/sim_solve.py, .github/workflows/sim.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sim:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq osmium-tool && pip install -q geopandas rasterio pandas numpy requests pyarrow shapely
+      - name: Téléchargements
+        run: |
+          mkdir -p work
+          curl -sSL -o work/morocco.osm.pbf https://download.geofabrik.de/africa/morocco-latest.osm.pbf
+          curl -sSL -o work/mar.tif https://data.worldpop.org/GIS/Population/Global_2000_2020_1km_UNadj/2020/MAR/mar_ppp_2020_1km_Aggregated_UNadj.tif || true
+          curl -sSL -o work/esh.tif https://data.worldpop.org/GIS/Population/Global_2000_2020_1km_UNadj/2020/ESH/esh_ppp_2020_1km_Aggregated_UNadj.tif || true
+          ls -la work; file work/*.tif
+      - name: Points de demande et lieux candidats
+        run: python pipeline/sim_inputs.py 2>&1 | tee sim_inputs.log
+      - name: Graphe routier OSRM
+        run: |
+          cd work
+          docker run -t -v "$PWD:/data" ghcr.io/project-osrm/osrm-backend osrm-extract -p /opt/car.lua /data/morocco.osm.pbf
+          docker run -t -v "$PWD:/data" ghcr.io/project-osrm/osrm-backend osrm-partition /data/morocco.osrm
+          docker run -t -v "$PWD:/data" ghcr.io/project-osrm/osrm-backend osrm-customize /data/morocco.osrm
+          docker run -d -p 5000:5000 -v "$PWD:/data" ghcr.io/project-osrm/osrm-backend osrm-routed --algorithm mld --max-table-size 20000 /data/morocco.osrm
+          sleep 15; curl -s "http://localhost:5000/route/v1/driving/-7.59,33.57;-6.84,34.02?overview=false" | head -c 300
+      - name: Placement des centres
+        run: python pipeline/sim_solve.py 2>&1 | tee sim_solve.log
+      - name: Enregistrer
+        if: always()
+        run: |
+          mkdir -p build/sim && mv sim_*.log build/sim/ || true
+          git config user.name "passerelle-bot"; git config user.email "passerelle-bot@users.noreply.github.com"
+          git add -f build/sim; git commit -m "Simulateur national : résultats par région" || echo rien
+          git pull --rebase -q || true; git push

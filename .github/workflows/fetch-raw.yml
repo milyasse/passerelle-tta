@@ -1,0 +1,33 @@
+name: fetch-raw
+on:
+  push:
+    branches: [data-pipeline]
+    paths: [pipeline/fetch_rgph.py, pipeline/fetch_osm_admin.sh, .github/workflows/fetch-raw.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "20" }
+      - run: pip install requests && sudo apt-get update -qq && sudo apt-get install -y -qq osmium-tool
+      - name: Tables du recensement
+        run: python pipeline/fetch_rgph.py 2>&1 | tee raw_rgph.log
+        continue-on-error: true
+      - name: Limites OpenStreetMap
+        run: bash pipeline/fetch_osm_admin.sh 2>&1 | tee raw_osm.log
+        continue-on-error: true
+      - name: Enregistrer
+        if: always()
+        run: |
+          mkdir -p raw && mv raw_*.log raw/ || true
+          git config user.name "passerelle-bot"; git config user.email "passerelle-bot@users.noreply.github.com"
+          git add -f raw
+          git commit -m "Données brutes : recensement 2024 et limites OSM" || echo "rien"
+          git push

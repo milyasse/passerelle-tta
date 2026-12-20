@@ -1,3 +1,0 @@
-js downloaded 291
-hits 2 [('/static/assets/2869.e14da98f8e011b9bc345.entry.js', 'all_admin_org'), ('/static/assets/2869.e14da98f8e011b9bc345.entry.js', 'map_url')]
-done

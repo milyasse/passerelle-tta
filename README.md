@@ -19,4 +19,4 @@ Le site est en ligne quelques minutes plus tard à `https://<utilisateur>.github
 
 ## Données
 
-Reprises du projet Tizi (https://digitalscore.lsi2.workers.dev/methode), construites à partir de HCP RGPH 2024, Ookla, OpenStreetMap, WorldPop et Copernicus.
+Construites à partir du recensement 2024 du HCP, d'Ookla, d'OpenStreetMap et de WorldPop. Voir la branche data-pipeline.

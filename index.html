@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Passerelle · fracture numérique TTA</title>
 <meta name="claude:search" content="Atlas cartographique de la fracture numérique dans les 146 communes de Tanger-Tétouan-Al Hoceïma. Une carte plein écran avec des cartes flottantes montre le score de fragilité, la fiche de chaque commune, quatre types de communes, les blocs de communes fragiles et un simulateur de centres de proximité. Palette sable, ocre et vert, barre d'icônes à gauche, comme un tableau de bord cartographique.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%231B1F1E'/%3E%3Cpath d='M8 34c6-14 26-14 32 0' fill='none' stroke='%23E8935C' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M8 34h32' stroke='%230E6E64' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
@@ -47,11 +47,11 @@ h1,h2,h3,p{margin:0}button,input,select{font:inherit;color:inherit}a{color:var(-
 .lbl{font:500 12px "IBM Plex Sans",sans-serif;color:var(--ink);text-shadow:0 0 3px #fff,0 0 3px #fff;pointer-events:none;white-space:nowrap}
 #tip{position:fixed;z-index:80;pointer-events:none;background:var(--sf);border-radius:10px;box-shadow:var(--sh);padding:8px 12px;font-size:12px;display:none;max-width:240px}
 #tip b{font-size:14px;font-weight:500;display:block}
-@media(max-width:767px){
+@media(max-width:900px){
  body{overflow:auto}.app{flex-direction:column;height:auto;min-height:100dvh}
- .side{position:fixed;inset:auto 0 0 0;width:auto;height:64px;flex-direction:row;justify-content:space-around;padding:0;border-right:0;border-top:1px solid var(--line)}
+ .side{position:fixed;inset:auto 0 0 0;width:auto;height:calc(64px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom)!important;flex-direction:row;justify-content:space-around;padding:0;border-right:0;border-top:1px solid var(--line)}
  .logo,.nv em,.nv[aria-current]::before{display:none}.nv{width:auto}
- .main{padding-bottom:64px}.top{padding:8px 16px;position:sticky;top:0}
+ .main{padding-bottom:calc(64px + env(safe-area-inset-bottom))}.top{padding:calc(8px + env(safe-area-inset-top)) 16px 8px;position:sticky;top:0;gap:8px 12px}.top h1{font-size:18px;width:100%}.hm{display:none}.sel{font-size:16px;flex:1}
  .stage{overflow:visible}
  #map{position:relative;height:38vh;z-index:0}
  .top .seg{overflow-x:auto}.top .seg button{flex:none}
@@ -109,6 +109,10 @@ h1,h2,h3,p{margin:0}button,input,select{font:inherit;color:inherit}a{color:var(-
 .lst{list-style:none;margin:0;padding:0}
 .row{display:grid;grid-template-columns:20px minmax(0,1fr) auto 32px;gap:12px;align-items:center;width:100%;border:0;background:none;text-align:left;border-radius:8px;padding:3px 8px;cursor:pointer;font-size:14px}
 .row:hover{background:var(--bg)}.row.on{background:var(--accs)}
+.wr{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr) 32px 56px;gap:12px;align-items:center}
+.br{display:grid;grid-template-columns:minmax(0,1fr) 90px 70px 28px;gap:10px;align-items:center;font-size:12px;padding:3px 0}
+@media(max-width:600px){.wr{grid-template-columns:minmax(0,1fr) 32px 60px;row-gap:6px}.wr .trk{grid-column:1/-1;grid-row:2}.wr.tot>span:nth-child(2){grid-column:1/-1;grid-row:2}.br{grid-template-columns:minmax(0,1fr) 60px 28px;row-gap:2px;padding:6px 0;border-bottom:1px solid var(--line)}.br>span:first-child{grid-column:1/-1}.br>span:nth-child(2){text-align:left}.card{padding:20px}}
+@media(max-width:420px){.pv{display:none}.row{gap:8px}}
 .row .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lvl{display:inline-flex;border-radius:99px;padding:1px 8px;font-size:12px;font-weight:500}
 .kp{display:grid;grid-template-columns:1fr 1fr;gap:12px 24px}
@@ -132,7 +136,8 @@ table{border-collapse:collapse;width:100%;font-size:14px}th{font-size:12px;color
 .bl{position:absolute;left:24px;bottom:24px}
 .topRow{position:absolute;left:16px;right:16px;top:16px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;align-items:start}
 @media(max-width:1100px){.topRow{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:767px){.tl,.tr,.bot,.colL,.colR,.bl,.topRow{position:static;width:auto!important;overflow:visible;padding:0}.bot,.topRow{display:flex;flex-direction:column;align-items:stretch}.card{width:auto!important}}
+@media(min-width:901px) and (max-width:1180px){.colL{width:340px!important}.colR{width:400px!important}}
+@media(max-width:900px){.tl,.tr,.bot,.colL,.colR,.bl,.topRow{position:static;width:auto!important;overflow:visible;padding:0}.bot,.topRow{display:flex;flex-direction:column;align-items:stretch}.card{width:auto!important}}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.min.js"></script>
@@ -151,7 +156,7 @@ const STATUS={'observé':'mesuré','estimé':'estimé','faible échantillon':'pe
 const RULES={largest_towns:'Grandes villes',capitals:'Chefs-lieux',random:'Au hasard'};
 const CITIES=[['Tanger',-5.81,35.77],['Tétouan',-5.37,35.58],['Larache',-6.16,35.19],['Al Hoceïma',-3.93,35.25],['Chefchaouen',-5.27,35.17],['Ouezzane',-5.58,34.80]];
 const AWS='https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png';
-const isMob=()=>innerWidth<768;
+const isMob=()=>innerWidth<901;
 const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
 
 let C=[],BY={},GEO,PROV,K,TY,VAL,COST,PM,SIM=null,MED={},RK={};
@@ -224,11 +229,11 @@ function quint(k){const v=C.map(c=>val(c,k)).sort((a,b)=>a-b),n=v.length,b=[];fo
 
 /* ---------- views ---------- */
 const V={};const view=$('#view');
-function frame(title,extra='',page=false){$('#title').textContent=title;$('#extra').innerHTML=extra;view.className=page?'page':'';$('#map').style.visibility=page?'hidden':'visible';$('.mapctl').style.display=page?'none':'flex';$('#credit').style.display=page?'none':'block'}
+function frame(title,extra='',page=false){$('#title').textContent=title;$('#extra').innerHTML=extra;view.className=page?'page':'';$('#map').style.display=page?'none':'';$('.mapctl').style.display=page?'none':'flex';$('#credit').style.display=page?'none':'block'}
 
 V.accueil=()=>{
   const k=S.score,provs=[...new Set(C.map(c=>c.province))].sort();
-  frame('La fracture numérique, en bref',`<select class="sel" id="prov" aria-label="Province"><option value="">Toutes les provinces</option>${provs.map(p=>`<option ${p===S.province?'selected':''}>${esc(p)}</option>`).join('')}</select><span class="lab mut" style="white-space:nowrap">Score affiché</span><div style="width:min(600px,100%)">${seg('sc',[['ivnc','Global'],...AK.map(a=>[a,AX[a]])],k)}</div>`);
+  frame('La fracture numérique, en bref',`<select class="sel" id="prov" aria-label="Province"><option value="">Toutes les provinces</option>${provs.map(p=>`<option ${p===S.province?'selected':''}>${esc(p)}</option>`).join('')}</select><span class="lab mut hm" style="white-space:nowrap">Score affiché</span><div style="width:min(600px,100%)">${seg('sc',[['ivnc','Global'],...AK.map(a=>[a,AX[a]])],k)}</div>`);
   const q=k==='ivnc'?null:quint(k);const cls=c=>q?q.cls(c):c.ivnc_class;
   const list=C.filter(c=>!S.province||c.province===S.province).sort((a,b)=>rankOf(a,k)-rankOf(b,k)).slice(0,10);
   const tmax=Math.max(...TY.types.map(t=>t.population));
@@ -242,18 +247,18 @@ V.accueil=()=>{
     <div><b>${d1(K.province_gap,0)}</b><span>points d'écart entre ${esc(K.province_most.name)} et ${esc(K.province_least.name)}</span></div>
     <div><b>${d1(K.gender_gap_pts,1)}</b><span>points d'écart entre femmes et hommes sur Internet</span></div></div>
     <div style="margin-top:12px">${howBtn('how')}</div></section>
-   <section class="card s" style="width:400px;flex:none"><h2>${q?`Les 10 communes les plus fragiles · ${AX[k]}`:'Les 10 communes les plus fragiles'}</h2><ol class="lst" id="top10">${list.map((c,i)=>`<li><button class="row ${S.sel===c.code?'on':''}" data-c="${esc(c.code)}"><span class="num lab mut">${i+1}</span><span class="nm"><span class="med">${esc(c.name)}</span><span class="cap mut"> · ${esc(c.province)}</span></span>${lvlPill(cls(c))}<span class="num r">${Math.round(val(c,k))}</span></button></li>`).join('')||'<li class="mut lab">Aucune commune trouvée</li>'}</ol></section>
-   <section class="card s" style="width:340px;flex:none"><h2>Les 4 types de communes</h2><ul class="lst" style="display:grid;gap:12px">${TY.types.map(t=>`<li><div style="display:flex;justify-content:space-between;gap:8px" class="cap"><span class="med nm">${esc(t.label)}</span><span class="num mut">${t.n_communes} · ${big(t.population)}</span></div><div style="height:8px;border-radius:99px;background:var(--bg);margin-top:4px;overflow:hidden"><div style="height:100%;width:${t.population/tmax*100}%;background:${TC(t.type)};border-radius:99px"></div></div></li>`).join('')}</ul><a class="more" href="#profils" style="margin-top:16px">Voir les types de communes</a></section>
+   <section class="card s" style="width:400px;flex:none"><h2>${q?`Les 10 communes les plus fragiles · ${AX[k]}`:'Les 10 communes les plus fragiles'}</h2><ol class="lst" id="top10">${list.map((c,i)=>`<li><button class="row ${S.sel===c.code?'on':''}" data-c="${esc(c.code)}"><span class="num lab mut">${i+1}</span><span class="nm"><span class="med">${esc(c.name)}</span><span class="cap mut pv"> · ${esc(c.province)}</span></span>${lvlPill(cls(c))}<span class="num r">${Math.round(val(c,k))}</span></button></li>`).join('')||'<li class="mut lab">Aucune commune trouvée</li>'}</ol></section>
+   <section class="card s" style="width:340px;flex:none"><h2>Les 4 types de communes</h2><ul class="lst" style="display:grid;gap:12px">${TY.types.map(t=>`<li><div style="display:flex;justify-content:space-between;gap:8px" class="cap"><span class="med" style="flex:1;min-width:0">${esc(t.label)}</span><span class="num mut" style="white-space:nowrap">${t.n_communes} · ${big(t.population)}</span></div><div style="height:8px;border-radius:99px;background:var(--bg);margin-top:4px;overflow:hidden"><div style="height:100%;width:${t.population/tmax*100}%;background:${TC(t.type)};border-radius:99px"></div></div></li>`).join('')}</ul><a class="more" href="#profils" style="margin-top:16px">Voir les types de communes</a></section>
   </div>`;
   const drawSel=()=>{const c=BY[S.sel];$('#selCard').innerHTML=c?communeCard(c,{close:true,link:true,w:340}):'';setLine('sel',S.sel);document.querySelectorAll('#top10 .row').forEach(r=>r.classList.toggle('on',r.dataset.c===S.sel));const x=$('#selCard .x');if(x)x.onclick=()=>{S.sel=null;drawSel()}};
   drawSel();
   colorBy(c=>VU[cls(c)-1]);setLine('hl',null);simLayers(false);
   app.tip=c=>q?{title:c.name,lines:[`${AX[k]} : Score ${Math.round(val(c,k))}/100`,`${rankOf(c,k)}ᵉ sur 146 pour ${AX[k].toLowerCase()}`]}:{title:c.name,lines:[`Score ${Math.round(c.ivnc)}/100`,`${c.rank}ᵉ commune la plus fragile sur 146`]};
-  app.onSelect=code=>{S.sel=code;drawSel()};
+  app.onSelect=code=>{S.sel=code;drawSel();if(isMob())$('#selCard').scrollIntoView({behavior:'smooth',block:'start'})};
   fly(S.province?boundsOf(C.filter(c=>c.province===S.province).map(c=>c.code)):REGION(),{top:110,bottom:330,left:40,right:S.sel?400:40});
   bindSeg('sc',v=>{S.score=v;V.accueil()});
   $('#prov').onchange=e=>{S.province=e.target.value;V.accueil()};
-  const t10=$('#top10');t10.onmouseover=e=>{const r=e.target.closest('.row');setLine('hl',r?.dataset.c)};t10.onmouseleave=()=>setLine('hl',null);t10.onclick=e=>{const r=e.target.closest('.row');if(r){S.sel=r.dataset.c;drawSel()}};
+  const t10=$('#top10');t10.onmouseover=e=>{const r=e.target.closest('.row');setLine('hl',r?.dataset.c)};t10.onmouseleave=()=>setLine('hl',null);t10.onclick=e=>{const r=e.target.closest('.row');if(r){S.sel=r.dataset.c;drawSel();if(isMob())$('#selCard').scrollIntoView({behavior:'smooth',block:'start'})}};
   $('#how').onclick=()=>modal(['Chaque commune a un score de 0 à 100. Plus il est haut, plus la commune est fragile face au numérique.','Le score est la moyenne de 4 scores, chacun sur 100 : le réseau, les compétences, les conditions de vie et l\'isolement.','Le bouton « Score affiché » colore la carte selon un seul de ces 4 scores.','Les couleurs rangent les 146 communes en 5 groupes de même taille.','Les chiffres viennent du recensement 2024 du HCP, des mesures de débit Ookla et d\'OpenStreetMap.'].map(p=>`<p>${p}</p>`).join(''));
   $('#seeTable').onclick=()=>rankTable();
 };
@@ -289,9 +294,9 @@ V.commune=code=>{
   view.innerHTML=`<div class="colL" style="width:420px">${searchCard(['Chercher une commune','Ex. Chefchaouen, Tamorot…'],'q')}${communeCard(c,{large:false})}</div>
   <div class="colR" style="width:540px">
    <section class="card"><h2>Pourquoi ce score ?</h2><p class="cap mut" style="margin-bottom:12px">Le score est la moyenne de 4 scores sur 100. Rang : 1 = la commune la plus fragile sur 146.</p>
-    <div id="why">${AK.map(a=>`<details><summary style="display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr) 32px 56px;gap:12px;align-items:center;cursor:pointer;padding:6px 0;list-style:none" aria-label="Voir le détail : ${AX[a]}"><span class="lab">▸ ${AX[a]}</span><span class="trk" style="height:8px"><i style="width:${c.axes[a]*100}%"></i></span><span class="num r">${Math.round(c.axes[a]*100)}</span><span class="num cap mut r">${RK[a][c.code]}ᵉ/146</span></summary>
-     <div style="padding:4px 0 12px 16px"><p class="cap mut" style="margin-bottom:6px">Moyenne de ${c.breakdown[a].length} chiffres, chacun ramené sur 100 (100 = la situation la plus fragile de la région)</p>${c.breakdown[a].map(b=>`<div style="display:grid;grid-template-columns:minmax(0,1fr) 90px 70px 28px;gap:10px;align-items:center;font-size:12px;padding:3px 0"><span>${esc(b.label_fr)}${b.weight<1?' <span class="mut">· compte pour moitié (peu de mesures)</span>':''}</span><span class="num mut r">${b.value==null?'pas de mesure':d1(b.value,b.value%1?1:0)+' '+esc(b.unit)}</span><span class="trk"><i style="width:${b.score}%"></i></span><span class="num r">${Math.round(b.score)}</span></div>`).join('')}</div></details>`).join('')}
-    <div style="display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr) 32px 56px;gap:12px;align-items:center;border-top:1px solid var(--line);margin-top:8px;padding-top:12px"><span class="lab med">Score global</span><span class="num cap mut">(${AK.map(a=>Math.round(c.axes[a]*100)).join(' + ')}) / 4 = ${d1(c.ivnc,1)}</span><span class="num r med">${Math.round(c.ivnc)}</span><span class="num cap mut r">${c.rank}ᵉ/146</span></div></div></section>
+    <div id="why">${AK.map(a=>`<details><summary class="wr" style="cursor:pointer;padding:6px 0;list-style:none" aria-label="Voir le détail : ${AX[a]}"><span class="lab">▸ ${AX[a]}</span><span class="trk" style="height:8px"><i style="width:${c.axes[a]*100}%"></i></span><span class="num r">${Math.round(c.axes[a]*100)}</span><span class="num cap mut r">${RK[a][c.code]}ᵉ/146</span></summary>
+     <div style="padding:4px 0 12px 16px"><p class="cap mut" style="margin-bottom:6px">Moyenne de ${c.breakdown[a].length} chiffres, chacun ramené sur 100 (100 = la situation la plus fragile de la région)</p>${c.breakdown[a].map(b=>`<div class="br"><span>${esc(b.label_fr)}${b.weight<1?' <span class="mut">· compte pour moitié (peu de mesures)</span>':''}</span><span class="num mut r">${b.value==null?'pas de mesure':d1(b.value,b.value%1?1:0)+' '+esc(b.unit)}</span><span class="trk"><i style="width:${b.score}%"></i></span><span class="num r">${Math.round(b.score)}</span></div>`).join('')}</div></details>`).join('')}
+    <div class="wr tot" style="border-top:1px solid var(--line);margin-top:8px;padding-top:12px"><span class="lab med">Score global</span><span class="num cap mut">(${AK.map(a=>Math.round(c.axes[a]*100)).join(' + ')}) / 4 = ${d1(c.ivnc,1)}</span><span class="num r med">${Math.round(c.ivnc)}</span><span class="num cap mut r">${c.rank}ᵉ/146</span></div></div></section>
    <section class="card" id="cmpCard"></section>
    <section class="card"><h2>Ses 4 points, comparés à une commune typique</h2><div id="radar"></div></section>
    <section class="card"><h2>Les chiffres clés</h2><ul class="lst" style="display:grid;gap:8px">${c.indicators.map(i=>`<li style="display:flex;justify-content:space-between;gap:12px;align-items:baseline;font-size:14px"><span><span class="num med">${d1(i.value,i.value%1?1:0)}</span> <span class="mut">${esc(i.unit)}</span> · ${esc(i.label_fr)}</span><span class="pill ${i.status==='observé'?'a':''}" style="flex:none">${STATUS[i.status]||esc(i.status)}</span></li>`).join('')}</ul></section>
@@ -311,7 +316,7 @@ V.commune=code=>{
     $('#clr').onclick=()=>{S.cmp='';snap();drawCmp()};setLine('hl',o.code)};
   drawCmp();
 };
-function radar(el,ser){const w=Math.min(el.clientWidth||480,480),h=260,cx=w/2,cy=h/2,R=90,ang=i=>-Math.PI/2+i*Math.PI/2,pt=(i,v)=>[cx+Math.cos(ang(i))*R*v,cy+Math.sin(ang(i))*R*v];
+function radar(el,ser){const w=Math.min(el.clientWidth||480,480),R=Math.max(48,Math.min(90,(w-180)/2)),h=Math.round(2*R+80),cx=w/2,cy=h/2,ang=i=>-Math.PI/2+i*Math.PI/2,pt=(i,v)=>[cx+Math.cos(ang(i))*R*v,cy+Math.sin(ang(i))*R*v];
   let s=`<svg viewBox="0 0 ${w} ${h}" width="100%" style="max-width:${w}px;display:block;margin:auto">`;
   [.25,.5,.75,1].forEach(r=>s+=`<polygon points="${AK.map((_,i)=>pt(i,r).join(',')).join(' ')}" fill="none" stroke="#E6E4DF"/>`);
   AK.forEach((a,i)=>{const[x,y]=pt(i,1.22);s+=`<line x1="${cx}" y1="${cy}" x2="${pt(i,1)[0]}" y2="${pt(i,1)[1]}" stroke="#E6E4DF"/><text x="${x}" y="${y+4}" text-anchor="${i===1?'start':i===3?'end':'middle'}" font-size="12" fill="#1B1F1E">${AX[a]}</text>`});
@@ -384,7 +389,7 @@ V.simulateur=async()=>{
       <section class="card"><h2>Ce que change l'objectif</h2><p class="lab" style="margin-bottom:8px">${row.shared_with_mclp} bâtiment${row.shared_with_mclp>1?'s':''} en commun avec le réseau « couverture »</p><p class="lab" style="margin-bottom:8px">Le réseau « couverture » : ${d1(row.mclp_mean_min,1)} min en moyenne, ${d1(row.mclp_coverage15_pop_pct,1)} % de la population à moins de 15 min</p><p class="lab" style="margin-bottom:8px">Sur la même population (${d1(row.common_pop_pct,1)} % des habitants, atteinte par les deux réseaux) : ${d1(row.mean_min_common,1)} min contre ${d1(row.mclp_mean_min_common,1)} min. Le reste de l'écart vient des habitants hors de portée.</p><p class="box">La recommandation reste la couverture à 15 min ; la distance moyenne sert à mesurer ce qu'un autre critère coûterait.</p></section>`}
     const ti=SIM.s.T_values.indexOf(+st.T),reached=new Set();
     ids.forEach(id=>{const s=SIM.r.sites[id];if(s)for(let e=0;e<s.d.length;e++)if(s.t[e]<=ti)reached.add(s.d[e])});
-    html+=`<section class="card"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:8px"><h2 style="margin:0">Les centres proposés <span class="num mut">(${ids.length})</span></h2><button class="more" id="csv" style="font-size:12px">Télécharger la liste</button></div><span class="cap mut" id="csvm" role="status"></span><ul class="lst" style="display:grid;gap:6px">${ids.map(id=>{const p=SIM.sites[id]?.properties||{};return `<li><p class="lab med nm" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(p.name||id)}</p><p class="cap mut">${esc(p.class)} · ${esc(p.commune)}</p></li>`}).join('')}</ul></section>`;
+    html+=`<section class="card"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 12px;margin-bottom:8px"><h2 style="margin:0">Les centres proposés <span class="num mut">(${ids.length})</span></h2><button class="more" id="csv" style="font-size:12px">Télécharger la liste</button></div><span class="cap mut" id="csvm" role="status"></span><ul class="lst" style="display:grid;gap:6px">${ids.map(id=>{const p=SIM.sites[id]?.properties||{};return `<li><p class="lab med nm" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(p.name||id)}</p><p class="cap mut">${esc(p.class)} · ${esc(p.commune)}</p></li>`}).join('')}</ul></section>`;
     $('#sr').innerHTML=html;
     $('#csv').onclick=()=>downloadCSV(ids);
     simLayers(true,reached,ids);

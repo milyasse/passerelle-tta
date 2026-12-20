@@ -1,0 +1,25 @@
+name: fetch-ookla
+on:
+  push:
+    branches: [data-pipeline]
+    paths: [pipeline/fetch_ookla.py, .github/workflows/fetch-ookla.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  ookla:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install duckdb geopandas pandas shapely pyarrow
+      - run: python pipeline/fetch_ookla.py 2>&1 | tee ookla.log
+        continue-on-error: true
+      - if: always()
+        run: |
+          mkdir -p raw/ookla && mv ookla.log raw/ookla/ || true
+          git config user.name "passerelle-bot"; git config user.email "passerelle-bot@users.noreply.github.com"
+          git add -f raw/ookla; git commit -m "Données brutes : Ookla 2024" || echo rien
+          git pull --rebase -q || true; git push

@@ -1,0 +1,3 @@
+cellules WorldPop 865514 pop 37507892
+points de demande 88415 communes sans cellule 12 {'MA-01': 5336, 'MA-02': 10969, 'MA-03': 10896, 'MA-04': 5533, 'MA-05': 8145, 'MA-06': 6407, 'MA-07': 11959, 'MA-08': 15966, 'MA-09': 9960, 'MA-10': 2109, 'MA-11': 603, 'MA-12': 532}
+lieux candidats 5614 {'Administration': 2088, 'Siège de commune': 1538, 'Poste': 1017, 'École': 609, 'Maison des jeunes': 210, 'Bibliothèque': 152} {'MA-01': 728, 'MA-02': 461, 'MA-03': 792, 'MA-04': 834, 'MA-05': 340, 'MA-06': 758, 'MA-07': 536, 'MA-08': 405, 'MA-09': 485, 'MA-10': 158, 'MA-11': 64, 'MA-12': 53}

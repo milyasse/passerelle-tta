@@ -1,0 +1,27 @@
+name: probe
+on:
+  push:
+    branches: [data-pipeline]
+    paths: [pipeline/probe.py, .github/workflows/probe.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install requests
+      - run: python pipeline/probe.py
+        continue-on-error: true
+      - name: Enregistrer les résultats
+        if: always()
+        run: |
+          git config user.name "passerelle-bot"
+          git config user.email "passerelle-bot@users.noreply.github.com"
+          git add -f probe
+          git commit -m "Résultats de la sonde" || echo "rien à enregistrer"
+          git push

@@ -18,7 +18,7 @@ jobs:
         with: { node-version: "20" }
       - run: pip install requests && sudo apt-get update -qq && sudo apt-get install -y -qq osmium-tool
       - name: Tables du recensement
-        run: python pipeline/fetch_rgph.py 2>&1 | tee raw_rgph.log
+        run: test -f raw/rgph/hierarchy.json || python pipeline/fetch_rgph.py 2>&1 | tee raw_rgph.log
         continue-on-error: true
       - name: Limites OpenStreetMap
         run: bash pipeline/fetch_osm_admin.sh 2>&1 | tee raw_osm.log

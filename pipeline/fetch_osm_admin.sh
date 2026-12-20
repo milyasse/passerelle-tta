@@ -9,7 +9,7 @@ done
 ls -la
 osmium tags-filter morocco.osm.pbf r/boundary=administrative -o admin.osm.pbf --overwrite
 osmium export admin.osm.pbf --geometry-types=polygon -f geojsonseq -o admin.geojsonseq --overwrite \
-  -a type,id --attributes=type,id
+  --attributes=type,id
 python3 - <<'PY'
 import json, collections
 cnt = collections.Counter(); out = collections.defaultdict(list)
